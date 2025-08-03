@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventAura - Transforming Occasions Into Great Memories</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .book-btn {
+            background: #2563eb;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .book-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 120px 0 80px;
+            text-align: center;
+            justify-content: space-between;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #2563eb;
+            padding: 1rem 2rem;
+            border: 2px solid #2563eb;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* Services Grid */
+        .services {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+        }
+
+        .service-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 1.5rem;
+            width: 100%;
+        }
+
+        .service-card:nth-child(1) {
+            background-image: linear-gradient(rgba(220, 38, 127, 0.3), rgba(220, 38, 127, 0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%23dc267f" width="400" height="300"/><circle fill="%23fff" cx="200" cy="150" r="50" opacity="0.3"/></svg>');
+        }
+
+        .service-card:nth-child(2) {
+            background-image: linear-gradient(rgba(34, 197, 94, 0.3), rgba(34, 197, 94, 0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%2322c55e" width="400" height="300"/><rect fill="%23fff" x="50" y="50" width="300" height="200" opacity="0.3"/></svg>');
+        }
+
+        .service-card:nth-child(3) {
+            background-image: linear-gradient(rgba(245, 158, 11, 0.3), rgba(245, 158, 11, 0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%23f59e0b" width="400" height="300"/><polygon fill="%23fff" points="200,50 300,250 100,250" opacity="0.3"/></svg>');
+        }
+
+        .service-card:nth-child(4) {
+            background-image: linear-gradient(rgba(139, 69, 19, 0.3), rgba(139, 69, 19, 0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%238b4513" width="400" height="300"/><circle fill="%23fff" cx="100" cy="100" r="30" opacity="0.3"/><circle fill="%23fff" cx="300" cy="200" r="40" opacity="0.3"/></svg>');
+        }
+
+        /* About Section */
+        .about {
+            background: #2563eb;
+            color: white;
+            padding: 80px 0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #bfdbfe;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+            background: linear-gradient(45deg, #1e40af, #3b82f6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image::before {
+            content: '📸';
+            font-size: 4rem;
+            opacity: 0.5;
+        }
+
+        /* Services Info Section */
+        .services-info {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+         
+        .section{
+            padding: 70px 10%;
+            text-align: center;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 3rem;
+        }
+
+        .services-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card-icon {
+            background: #2563eb;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        .info-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .portfolio-item {
+            aspect-ratio: 1;
+            background: linear-gradient(45deg, #2563eb, #1d4ed8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.05);
+        }
+
+        .portfolio-item:nth-child(1) { background: linear-gradient(45deg, #dc2626, #ef4444); }
+        .portfolio-item:nth-child(2) { background: linear-gradient(45deg, #7c3aed, #8b5cf6); }
+        .portfolio-item:nth-child(3) { background: linear-gradient(45deg, #059669, #10b981); }
+        .portfolio-item:nth-child(4) { background: linear-gradient(45deg, #d97706, #f59e0b); }
+
+        /* CTA Section */
+        .cta {
+            background: #2563eb;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #bfdbfe;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">EventAura.</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Event gallery</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#book" class="book-btn">Book us</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Transforming Occasions Into<br>Great Memories</h1>
+            <p>We specialize in turning ordinary occasions into extraordinary moments that stays in your heart forever. We infuse every celebration with magic.</p>
+            <div class="hero-buttons">
+                <a href="#book" class="btn-primary">Book Your Event</a>
+                <a href="#about" class="btn-secondary">How it works</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-content"> 
+                        <h3>Serene Soundscape Soiree</h3>
+                        <img src="naturepic.jpg" alt="">
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-content">
+                        <h3>FutureTech Expo Hub</h3>
+                        <img src="nicepicture.jpg" alt="">
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-content">
+                        <h3>Nature's Palette Showcase</h3>
+                        <img src="pexel.jpg" alt="">
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-content">
+                        <h3>World Flavors Adventure</h3>
+                        <img src="nature.jpg" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image"></div>
+                <div class="about-text">
+                    <h2>We Craft Memories For You</h2>
+                    <p>We are more than just event managers - we are creators of exceptional experiences. Established in 2017, our journey began with a passion for crafting moments that resonate and memories that last. We believe in the art of bringing dreams to life through meticulous planning, creative vision, and unwavering attention to detail.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Info Section -->
+    <section class="services-info">
+        <div class="container">
+            <h2 class="section-title">We Craft Memories For You</h2>
+            <div class="services-info-grid">
+                <div class="info-card">
+                    <div class="info-card-icon">🎯</div>
+                    <h3>Event Coordination</h3>
+                    <p>From intimate gatherings to grand celebrations, we handle every detail with precision and care to ensure your event runs seamlessly.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">🎨</div>
+                    <h3>Creative Design</h3>
+                    <p>Our talented design team brings your vision to life with stunning decor, lighting, and atmospheric elements that wow your guests.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon">📋</div>
+                    <h3>Wedding Planning</h3>
+                    <p>Make your special day unforgettable with our comprehensive wedding planning services, tailored to your unique love story.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="gallery" class="portfolio">
+        <div class="container">
+            <h2 class="section-title">Our Portfolio of Celebrations</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">Wedding Ceremonies</div>
+                <div class="portfolio-item">Corporate Events</div>
+                <div class="portfolio-item">Birthday Parties</div>
+                <div class="portfolio-item">Anniversary Celebrations</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="book" class="cta">
+        <div class="container">
+            <h2>Book Your Extraordinary Event Now</h2>
+            <p>Ready to create unforgettable memories? Let's start planning your perfect event today.</p>
+            <a href="#contact" class="btn-primary">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2024 EventAura. All rights reserved. Crafting memories since 2017.</p>
+        </div>
+    </footer>
+</body>
+</html>
